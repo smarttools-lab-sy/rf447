@@ -4704,6 +4704,17 @@
       "sourceType": "아카라라이프 설치 완료 기록",
       "sourceCaseHash": "8ba4abd684fe4b0b408752c9a0ee0ff5a5c2e1b14e134429fafe6c65869ca1a5",
       "publishedOn": "2026-11-27"
+    },
+    {
+      "apartment": "순천두산위브2단지아파트",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": null,
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "cfb9b23f303c60faf8dda594bcd55582c47df0171aeca134909fbc04b8d63c24",
+      "publishedOn": "2026-11-30"
     }
   ]
 }
