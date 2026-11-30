@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-11-30",
   "records": [
     {
       "brand": "코콤",
@@ -4682,6 +4682,28 @@
       "sourceType": "아카라라이프 설치 완료 기록",
       "sourceCaseHash": "3e62862fd18a926c55482c70b1547a587d52525a22b889e2e7ee87308ca36363",
       "publishedOn": "2026-11-26"
+    },
+    {
+      "apartment": "신정5차현대아파트",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": null,
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "a7d225b3b69e3251dec79f9e108cb83eac20ddaf8bd2c0e101d1da8857dde294",
+      "publishedOn": "2026-11-28"
+    },
+    {
+      "apartment": "공릉동 한보에센시티아파트",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": null,
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "8ba4abd684fe4b0b408752c9a0ee0ff5a5c2e1b14e134429fafe6c65869ca1a5",
+      "publishedOn": "2026-11-27"
     }
   ]
 }
