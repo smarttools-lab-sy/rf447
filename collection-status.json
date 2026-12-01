@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-12-01T17:22:05.835681+00:00",
+  "runId": "46702277268",
+  "runAttempt": "1",
+  "event": "workflow_dispatch",
+  "collection": "success",
+  "candidateCommit": "success",
+  "authenticatedFullScope": true,
+  "totalCases": 31,
+  "newlyImported": 0,
+  "eligible": 21,
+  "duplicates": 21,
+  "apartmentReview": 0,
+  "candidateBlob": "610400b5a633d0868ab889ddc9c162690db658c1",
+  "productionBlobAtCollection": "610400b5a633d0868ab889ddc9c162690db658c1",
+  "error": false
+}
