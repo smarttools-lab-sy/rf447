@@ -4298,17 +4298,19 @@
       "brand": "코콤",
       "model": "K6B VP-W100IoT",
       "status": "installer_possible",
-      "note": "사용자 제보에 따른 연동 가능 모델입니다. 실제 설치 완료 사례와 접점 구성은 추가 확인이 필요합니다.",
-      "sourceType": "사용자 제공 제품 이미지 및 연동 가능 제보",
+      "note": "설치기사의 연동 가능 의견이 있습니다. 실제 설치 완료 사례와 접점 구성은 추가 확인이 필요합니다.",
+      "sourceType": "사용자 제공 제품 이미지 및 설치기사 사전 확인",
       "verifiedOn": "2026-12-01",
       "assessmentReview": {
         "reviewedOn": "2026-12-01",
         "category": "experience_report",
-        "label": "연동 가능 제보",
-        "reason": "사용자가 연동 가능으로 등록 요청. 실제 설치 완료 여부 및 아파트명 미확인.",
+        "label": "설치기사 확인 · 연동 가능",
+        "reason": "남양주 덕소주공2단지 고객 요청에 따른 설치기사 사전 확인. 연동 방문 예정이며 실제 설치 완료 전.",
         "scope": "모델 단위 참고 정보"
       },
-      "originalExplanation": "2026-12-01 사용자 제공 제품 이미지 및 연동 가능 제보."
+      "originalExplanation": "2026-12-01 남양주 덕소주공2단지 설치기사 사전 확인 결과 연동 가능 의견. 실제 연동 방문 예정.",
+      "installerFirstResponse": "가능",
+      "installerCheckedOn": "2026-12-01"
     }
   ],
   "manufacturerNotes": [
