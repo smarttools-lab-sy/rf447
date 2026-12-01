@@ -76,6 +76,10 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp collection-status.json "$RUNNER_TEMP/rf447-status.json"
+          git fetch origin main
+          git reset --hard origin/main
+          cp "$RUNNER_TEMP/rf447-status.json" collection-status.json
           git add collection-status.json
           git commit -m "Record RF447 collection status"
           for attempt in 1 2 3; do
