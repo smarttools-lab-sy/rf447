@@ -19,11 +19,15 @@ jobs:
         with:
           python-version: '3.12'
       - name: Import completion outcomes
+        id: collect
         env:
           AQARA_WALLPAD_API_KEY: ${{ secrets.AQARA_WALLPAD_API_KEY }}
           JUSO_API_KEY: ${{ secrets.JUSO_API_KEY }}
-        run: python scripts/import_aqara_cases.py
+        run: |
+          set -o pipefail
+          python scripts/import_aqara_cases.py | tee "$RUNNER_TEMP/rf447-import.log"
       - name: Commit data changes
+        id: commit_data
         run: |
           if git diff --quiet -- data.json; then
             echo "No new cases"
@@ -34,3 +38,49 @@ jobs:
           git add data.json
           git commit -m "Import new Aqara installation outcome cases"
           git push
+
+      - name: Record collection status
+        if: always()
+        env:
+          COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+          COMMIT_OUTCOME: ${{ steps.commit_data.outcome }}
+        run: |
+          python - <<'PY'
+          import datetime, json, os, pathlib, re, subprocess
+          log = pathlib.Path(os.environ["RUNNER_TEMP"]) / "rf447-import.log"
+          raw = log.read_text(errors="replace") if log.exists() else ""
+          def count(pattern):
+              m = re.search(pattern, raw)
+              return int(m.group(1)) if m else None
+          scope = re.search(r"API scope: 'full'; total cases: (\d+)", raw)
+          collect = os.environ.get("COLLECT_OUTCOME", "")
+          commit = os.environ.get("COMMIT_OUTCOME", "")
+          status = {
+              "recordedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "runId": os.environ["GITHUB_RUN_ID"],
+              "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "event": os.environ["GITHUB_EVENT_NAME"],
+              "collection": collect,
+              "candidateCommit": commit,
+              "authenticatedFullScope": True if scope else None,
+              "totalCases": int(scope.group(1)) if scope else None,
+              "newlyImported": count(r"newly imported: (\d+)") if collect == "success" else None,
+              "eligible": count(r"Eligible completion outcomes: (\d+)"),
+              "duplicates": count(r"duplicates=(\d+)"),
+              "apartmentReview": count(r"cases requiring apartment-name review: (\d+)"),
+              "candidateBlob": subprocess.check_output(["git", "hash-object", "data.json"], text=True).strip(),
+              "productionBlobAtCollection": subprocess.check_output(["git", "hash-object", "published/data.json"], text=True).strip(),
+              "error": collect != "success" or commit != "success"
+          }
+          pathlib.Path("collection-status.json").write_text(json.dumps(status, indent=2) + "\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collection-status.json
+          git commit -m "Record RF447 collection status"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+          done
+          exit 1
