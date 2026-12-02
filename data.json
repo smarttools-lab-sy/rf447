@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "records": [
     {
       "brand": "코콤",
@@ -4735,6 +4735,17 @@
       "sourceType": "아카라라이프 설치 완료 기록",
       "sourceCaseHash": "cfb9b23f303c60faf8dda594bcd55582c47df0171aeca134909fbc04b8d63c24",
       "publishedOn": "2026-11-30"
+    },
+    {
+      "apartment": "아크로타워 스퀘어",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "삼성SDS",
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "5c01536a20ed72b23810a4f41df024f594e1e8a2035fcbe57b6d59e8c4782bf7",
+      "publishedOn": "2026-12-02"
     }
   ]
 }
