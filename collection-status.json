@@ -1,17 +1,17 @@
 {
-  "recordedAt": "2026-12-01T22:00:51.220778+00:00",
-  "runId": "46755144641",
+  "recordedAt": "2026-12-02T17:56:19.763264+00:00",
+  "runId": "46935101264",
   "runAttempt": "1",
   "event": "schedule",
   "collection": "success",
   "candidateCommit": "success",
   "authenticatedFullScope": true,
-  "totalCases": 31,
-  "newlyImported": 0,
-  "eligible": 21,
+  "totalCases": 32,
+  "newlyImported": 1,
+  "eligible": 22,
   "duplicates": 21,
   "apartmentReview": 0,
-  "candidateBlob": "610400b5a633d0868ab889ddc9c162690db658c1",
+  "candidateBlob": "6bebd5de340bed886230c7f448bcdf02856b031c",
   "productionBlobAtCollection": "610400b5a633d0868ab889ddc9c162690db658c1",
   "error": false
 }
