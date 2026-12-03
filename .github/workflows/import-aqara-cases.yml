@@ -1,8 +1,8 @@
 name: Import Aqara installation outcomes
 on:
   schedule:
-    # Korea time: 08:00, 13:00, 18:00
-    - cron: '0 23,4,9 * * *'
+    # Korea time: 07:17, 13:17, 18:17
+    - cron: '17 22,4,9 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -41,6 +41,7 @@ jobs:
       - name: Record collection status
         if: always()
         env:
+          SCHEDULE_EXPRESSION: ${{ github.event.schedule }}
           COLLECT_OUTCOME: ${{ steps.collect.outcome }}
           COMMIT_OUTCOME: ${{ steps.commit_data.outcome }}
         run: |
@@ -59,6 +60,7 @@ jobs:
               "runId": os.environ["GITHUB_RUN_ID"],
               "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
               "event": os.environ["GITHUB_EVENT_NAME"],
+              "scheduleExpression": os.environ.get("SCHEDULE_EXPRESSION") or None,
               "collection": collect,
               "candidateCommit": commit,
               "authenticatedFullScope": True if scope else None,
