@@ -1,8 +1,8 @@
 name: Monitor RF447 import freshness
 on:
   schedule:
-    # Korea time: 10:17, 14:17, 20:17; limit monitoring usage.
-    - cron: '17 1,5,11 * * *'
+    # Korea time: 08:07, 14:07, 19:07; limit monitoring usage.
+    - cron: '7 23,5,10 * * *'
   workflow_dispatch:
 permissions:
   actions: write
@@ -37,7 +37,7 @@ jobs:
           now = dt.datetime.now(dt.timezone.utc)
           local = now.astimezone(ZoneInfo("Asia/Seoul"))
           # Allow 45 minutes for each scheduled slot; overnight use previous evening.
-          slots = [local.replace(hour=h, minute=m, second=0, microsecond=0) for h,m in [(8,0),(8,30),(9,0),(12,0),(18,0)]]
+          slots = [local.replace(hour=h, minute=m, second=0, microsecond=0) for h,m in [(7,17),(13,17),(18,17)]]
           slots += [slots[-1] - dt.timedelta(days=1)]
           due = max(s for s in slots if s + dt.timedelta(minutes=45) <= local)
           cutoff = due.astimezone(dt.timezone.utc)
