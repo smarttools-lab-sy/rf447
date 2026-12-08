@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "records": [
     {
       "brand": "코콤",
@@ -4757,6 +4757,28 @@
       "sourceType": "아카라라이프 설치 완료 기록",
       "sourceCaseHash": "ac04e022e963aa25491a731dc0cfe87d2db7edfb383176a32ae46effb4eb882a",
       "publishedOn": "2026-12-04"
+    },
+    {
+      "apartment": "래미안 라클래시",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "삼성SDS",
+      "wallpadModel": "SHP-W810BM",
+      "assessment": "site_failure",
+      "evidence": "아카라라이프 설치 완료 기록의 해당 현장 연동 실패 이력.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "51276ef8644d60c724e144f1e6b7985e0701623a27d9f5839fa6a3d2a31a9491",
+      "publishedOn": "2026-12-07"
+    },
+    {
+      "apartment": "반포자이아파트",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "씨브이네트(CVNET)",
+      "wallpadModel": "CSW2210",
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "42bdefaf12b04cd4b4471efe86e3c78e37dbe03f33e24c494beb41acc0c6b9ee",
+      "publishedOn": "2026-12-07"
     }
   ]
 }
