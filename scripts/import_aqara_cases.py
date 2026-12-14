@@ -28,7 +28,9 @@ def fingerprint(value, secret):
 
 
 def safe_apartment_name(value):
-    name = str(value or "").strip()
+    if not isinstance(value, str):
+        return None
+    name = value.strip()
 
     if not name or len(name) > 90:
         return None
@@ -44,8 +46,13 @@ def safe_apartment_name(value):
 
 def resolve_site_name(address, key):
     """Return a unique, exact-address building name; otherwise require manual review."""
-    if not address or not key:
+    if not isinstance(address, str) or not key:
         return None
+    # Send only the building-level road address, never unit details.
+    match = re.fullmatch(r"([가-힣\s]+(?:로|길)\s*\d+(?:-\d+)?)(?:\s*\([^()]*\))?", address.strip())
+    if not match:
+        return None
+    address = match.group(1).strip()
 
     query = urllib.parse.urlencode({
         "confmKey": key,
@@ -65,23 +72,21 @@ def resolve_site_name(address, key):
         if str(data["common"]["errorCode"]) != "0":
             return None
 
-        if str(data["common"]["totalCount"]) != "1":
+        items = data["juso"]
+        total = int(data["common"]["totalCount"])
+        if total < 1 or total != len(items):
             return None
-
-        item = data["juso"][0]
-
-        expected = re.sub(r"\s+", "", str(address).split("(")[0])
-        returned = re.sub(r"\s+", "", item.get("roadAddrPart1", ""))
-
-        if expected != returned:
-            return None
-
-        name = safe_apartment_name(item.get("bdNm"))
-
-        if not name or "," in name or "，" in name:
-            return None
-
-        return name
+        expected = re.sub(r"\s+", "", address)
+        names = set()
+        for item in items:
+            returned = re.sub(r"\s+", "", item.get("roadAddrPart1", ""))
+            if expected != returned:
+                continue
+            name = safe_apartment_name(item.get("bdNm"))
+            if not name or "," in name or "，" in name:
+                return None
+            names.add(name)
+        return next(iter(names)) if len(names) == 1 else None
 
     except (OSError, ValueError, KeyError, TypeError, IndexError):
         return None
@@ -240,6 +245,7 @@ def main():
     }
 
     added = 0
+    linked_manual = 0
     eligible = 0
     skipped = 0
     rejected_sources = 0
@@ -308,9 +314,16 @@ def main():
 
         if not apt:
             apt = resolve_site_name(
-                c.get("siteAddress"),
+                c.get("siteAddress") or c.get("siteName"),
                 juso_key
             )
+        # Exact building-level address alias, confirmed by operator.
+        if not apt and any(
+            isinstance(v, str) and re.sub(r"\s+", "", v) in (
+                "서울동대문구장한로107", "서울특별시동대문구장한로107"
+            ) for v in (c.get("siteAddress"), c.get("siteName"))
+        ):
+            apt = "장안동 아르떼하임"
 
         # Invalid cases are excluded individually.
         # Never publish raw identifiers or customer addresses.
@@ -358,6 +371,22 @@ def main():
             "FAIL": source_label + "의 해당 현장 연동 실패 이력.",
             "SPECIAL": source_label + "의 특수 사례. 성공 여부 및 시공 조건 확인 필요."
         }[outcome]
+
+        # Reconcile only a uniquely matching, explicitly manual Backoffice case.
+        manual = [x for x in existing if not x.get("sourceCaseHash")
+                  and x.get("sourceType") == "아카라라이프 설치 완료 기록 (수동 확인)"
+                  and origin == "COMPLETION" and valid_date
+                  and x.get("publishedOn") == valid_date
+                  and x.get("apartment") == apt
+                  and x.get("wallpadModel") and x.get("wallpadModel") == c.get("model")
+                  and x.get("wallpadBrand") == c.get("brand")
+                  and x.get("assessment") == assessment]
+        if len(manual) == 1:
+            manual[0]["sourceCaseHash"] = case_hash
+            hashes.add(case_hash)
+            linked_manual += 1
+            duplicate_count += 1
+            continue
 
         record = {
             "apartment": apt,
@@ -440,7 +469,7 @@ def main():
 
     # Write only when valid new cases exist.
     # Existing cases are never deleted or overwritten.
-    if added:
+    if added or linked_manual:
         db["updated"] = datetime.date.today().isoformat()
 
         temporary = DB.with_suffix(".json.tmp")
@@ -452,6 +481,7 @@ def main():
 
         temporary.replace(DB)
 
+    print(f"Manual cases linked: {linked_manual}", flush=True)
     print(
         "RF447 import completed with review required."
         if skipped
