@@ -4790,6 +4790,17 @@
       "sourceType": "아카라라이프 설치 완료 기록 (수동 확인)",
       "publishedOn": "2026-12-03",
       "sourceCaseHash": "2265e986c41e77d79f8d9c229892e7b23730775896a283d8b6a9996918f5f3a9"
+    },
+    {
+      "apartment": "래미안원페를라",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "직방/삼성",
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "0991a481d33a69b1123318904337916b69b34b9b3269d12d1ba605269ac1611c",
+      "publishedOn": "2026-12-14"
     }
   ]
 }
