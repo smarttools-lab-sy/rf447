@@ -152,6 +152,25 @@ async function apiLookup(model, apartment) {
         errors.push('MISMATCH ' + JSON.stringify({ ...item, web: actual, api: expected, found: api.found }));
       }
     }
+    // Regression: hyphenless and lowercase model input must resolve to the same UI.
+    const readModel = value => page.evaluate(value => {
+      document.querySelector('#model').value = value;
+      document.querySelector('#search').click();
+      return document.querySelector('#results').textContent;
+    }, value);
+    for (const record of data.records) {
+      if (!record.model.includes('-')) continue;
+      const canonical = await readModel(record.model);
+      for (const variant of [record.model.replace(/-/g, ''), record.model.replace(/-/g, '').toLowerCase()]) {
+        if (await readModel(variant) !== canonical) errors.push('WEB_MODEL_NORMALIZATION_MISMATCH ' + JSON.stringify({model:record.model,variant}));
+      }
+    }
+    for (const model of ['CSW-2210','SHP-W810BM','CAV-43MG']) {
+      if (!data.records.some(r => r.model === model)) continue;
+      const canonical = await apiLookup(model, '');
+      const variant = await apiLookup(model.replace(/-/g, ''), '');
+      if (!canonical.found || !variant.found || canonical.verdict !== variant.verdict || JSON.stringify(canonical.model) !== JSON.stringify(variant.model)) errors.push('API_MODEL_NORMALIZATION_MISMATCH ' + model);
+    }
     const fixtureResult = await page.evaluate(() => {
       document.querySelector('#model').value='RF447-TEST-FIXTURE-98765';
       document.querySelector('#search').click();
