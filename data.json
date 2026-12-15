@@ -4803,6 +4803,17 @@
       "sourceType": "아카라라이프 설치 완료 기록",
       "sourceCaseHash": "0991a481d33a69b1123318904337916b69b34b9b3269d12d1ba605269ac1611c",
       "publishedOn": "2026-12-14"
+    },
+    {
+      "apartment": "문화촌현대아파트",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "코맥스",
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "fe5b7c6ef309811251c1b8dd9208baca4b6f4113d10517b44c4fedb79e5d553e",
+      "publishedOn": "2026-12-15"
     }
   ]
 }
