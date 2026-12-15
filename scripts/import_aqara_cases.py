@@ -92,6 +92,63 @@ def resolve_site_name(address, key):
         return None
 
 
+def model_key(value):
+    return re.sub(r"[\s\-‐‑‒–—−]+", "", value.upper()) if isinstance(value, str) else ""
+
+
+def reconcile_models(db):
+    """Use unique catalog matches; never override negative or conditional evidence."""
+    index = {}
+    for record in db["records"]:
+        for name in [record.get("model"), *(record.get("aliases") or [])]:
+            key = model_key(name)
+            if key and not any(x is record for x in index.setdefault(key, [])):
+                index[key].append(record)
+    normalized = promoted = review = 0
+    for case in db["fieldCases"]:
+        matches = index.get(model_key(case.get("wallpadModel")), [])
+        if len(matches) == 1 and case.get("wallpadModel") != matches[0]["model"]:
+            case["wallpadModel"] = matches[0]["model"]
+            normalized += 1
+    for record in db["records"]:
+        key = model_key(record.get("model"))
+        if not key or len(index.get(key, [])) != 1:
+            continue
+        related = [c for c in db["fieldCases"] if model_key(c.get("wallpadModel")) == key]
+        successes = [c for c in related if c.get("assessment") == "site_report"
+                     and c.get("sourceType") == "아카라라이프 설치 완료 기록"
+                     and c.get("sourceCaseHash") and c.get("apartment")]
+        if not successes:
+            continue
+        if record.get("status") not in ("catalog_unverified", "installer_possible"):
+            if record.get("status") in ("incompatible", "conditional"):
+                review += 1
+            continue
+        if any(c.get("assessment") not in ("site_report", "compatible", "compatible_reported") for c in related) or record.get("installationCaution") or record.get("technicalEvidence"):
+            review += 1
+            continue
+        # Require matching manufacturer, including known display variants.
+        def brand_key(v):
+            v = model_key(v)
+            return {"씨브이네트(CVNET)": "씨브이네트", "CVNET": "씨브이네트"}.get(v, v)
+        if not brand_key(record.get("brand")) or any(brand_key(c.get("wallpadBrand")) != brand_key(record.get("brand")) for c in successes):
+            review += 1
+            continue
+        old_status, old_note = record["status"], record.get("note")
+        record["status"] = "site_report"
+        record["note"] = "아카라라이프 설치 완료 기록에서 RF447 연동 성공 확인. 동일 모델도 단지별 사양·배선에 따라 현장 확인 필요."
+        record["sourceType"] = "아카라라이프 설치 완료 기록"
+        record["assessmentReview"] = {
+            "reviewedOn": datetime.date.today().isoformat(),
+            "category": "site_report", "label": "현장 가능·성공 제보 있음",
+            "reason": "공식 모델명과 제조사가 일치하는 설치 완료 성공 사례 확인.",
+            "scope": "모델 단위 참고 정보", "sourceIds": "",
+            "priorStatus": old_status, "priorNote": old_note
+        }
+        promoted += 1
+    return normalized, promoted, review
+
+
 def main():
     key = os.environ.get("AQARA_WALLPAD_API_KEY", "").strip()
 
@@ -378,7 +435,7 @@ def main():
                   and origin == "COMPLETION" and valid_date
                   and x.get("publishedOn") == valid_date
                   and x.get("apartment") == apt
-                  and x.get("wallpadModel") and x.get("wallpadModel") == c.get("model")
+                  and x.get("wallpadModel") and model_key(x.get("wallpadModel")) == model_key(c.get("model"))
                   and x.get("wallpadBrand") == c.get("brand")
                   and x.get("assessment") == assessment]
         if len(manual) == 1:
@@ -469,7 +526,9 @@ def main():
 
     # Write only when valid new cases exist.
     # Existing cases are never deleted or overwritten.
-    if added or linked_manual:
+    normalized, promoted, model_review = reconcile_models(db)
+    print(f"Model reconciliation: normalized={normalized}; promoted={promoted}; review={model_review}", flush=True)
+    if added or linked_manual or normalized or promoted:
         db["updated"] = datetime.date.today().isoformat()
 
         temporary = DB.with_suffix(".json.tmp")
