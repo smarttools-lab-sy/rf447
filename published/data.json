@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "records": [
     {
       "brand": "코콤",
@@ -3926,21 +3926,23 @@
     {
       "brand": "씨브이네트",
       "model": "CSW-2210",
-      "status": "catalog_unverified",
-      "note": "공개 기술자료와 실제 연동 근거가 부족해 설치 전 확인이 필요합니다.",
-      "sourceType": "설치기사 1차 구두 확인 (모델별 설치 현장 미특정)",
+      "status": "site_report",
+      "note": "반포자이아파트에서 RF447 실제 연동 성공 확인. 동일 모델도 단지별 사양·배선에 따라 현장 확인 필요.",
+      "sourceType": "아카라라이프 설치 완료 기록 및 모델명 확인",
       "installerFirstResponse": "모름",
       "installerCheckedOn": "2026-11-03",
       "assessmentReview": {
-        "reviewedOn": "2026-11-09",
-        "category": "needs_check",
-        "label": "확인 필요",
-        "reason": "개별 모델의 RF447 연동 가능·불가를 판단할 근거가 부족합니다.",
-        "scope": "모델 단위 참고 정보",
+        "reviewedOn": "2026-12-15",
+        "category": "site_report",
+        "label": "현장 가능·성공 제보 있음",
+        "reason": "반포자이아파트 설치 완료 성공 기록의 CSW2210 표기를 공식 모델명 CSW-2210으로 확인.",
+        "scope": "반포자이아파트",
         "sourceIds": "",
         "priorStatus": "catalog_unverified",
-        "priorNote": "기사 미팅 1차 답변(2026-11-03): 모름."
-      }
+        "priorNote": "공개 기술자료와 실제 연동 근거가 부족해 설치 전 확인이 필요합니다."
+      },
+      "site": "반포자이아파트",
+      "reportedOn": "2026-12-07"
     },
     {
       "brand": "씨브이네트",
@@ -4773,7 +4775,7 @@
       "apartment": "반포자이아파트",
       "doorlock": "아카라 도어락 (모델 미확인)",
       "wallpadBrand": "씨브이네트(CVNET)",
-      "wallpadModel": "CSW2210",
+      "wallpadModel": "CSW-2210",
       "assessment": "site_report",
       "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
       "sourceType": "아카라라이프 설치 완료 기록",
@@ -4793,7 +4795,7 @@
     },
     {
       "apartment": "래미안원페를라",
-      "doorlock": "아카라 도어락 (모델 미확인)",
+      "doorlock": "아카라 K100",
       "wallpadBrand": "직방/삼성",
       "wallpadModel": null,
       "assessment": "site_report",
