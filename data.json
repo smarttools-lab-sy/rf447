@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "records": [
     {
       "brand": "코콤",
@@ -4814,6 +4814,17 @@
       "sourceType": "아카라라이프 설치 완료 기록",
       "sourceCaseHash": "fe5b7c6ef309811251c1b8dd9208baca4b6f4113d10517b44c4fedb79e5d553e",
       "publishedOn": "2026-12-15"
+    },
+    {
+      "apartment": "예원마을코아루아파트",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "삼성SDS",
+      "wallpadModel": "EZON",
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "e298d1317602940547832fcb11080e080545fdb72a79e7f1bb9cb0db1c1f332f",
+      "publishedOn": "2026-12-16"
     }
   ]
 }
