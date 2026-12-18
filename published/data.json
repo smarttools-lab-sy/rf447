@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "records": [
     {
       "brand": "코콤",
@@ -4825,6 +4825,17 @@
       "sourceType": "아카라라이프 설치 완료 기록",
       "sourceCaseHash": "e298d1317602940547832fcb11080e080545fdb72a79e7f1bb9cb0db1c1f332f",
       "publishedOn": "2026-12-16"
+    },
+    {
+      "apartment": "성당 래미안 e-편한세상",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": null,
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "550e8456e69a943a096936794d3e59caff5c147e1358a7563e9248f518dc197a",
+      "publishedOn": "2026-12-17"
     }
   ]
 }
