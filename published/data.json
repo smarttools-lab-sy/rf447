@@ -4836,6 +4836,17 @@
       "sourceType": "아카라라이프 설치 완료 기록",
       "sourceCaseHash": "550e8456e69a943a096936794d3e59caff5c147e1358a7563e9248f518dc197a",
       "publishedOn": "2026-12-17"
+    },
+    {
+      "apartment": "거제아주 KCC스위첸",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "삼성SDS",
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "727ce59de833ea7c7c949b51656a432b79cd796afcc156446f484d4ed540d9a2",
+      "publishedOn": "2026-12-18"
     }
   ]
 }
