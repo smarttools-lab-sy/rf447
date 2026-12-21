@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "records": [
     {
       "brand": "코콤",
@@ -4847,6 +4847,28 @@
       "sourceType": "아카라라이프 설치 완료 기록",
       "sourceCaseHash": "727ce59de833ea7c7c949b51656a432b79cd796afcc156446f484d4ed540d9a2",
       "publishedOn": "2026-12-18"
+    },
+    {
+      "apartment": "중앙마린파이브아파트",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "현대통신",
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "becd5aa7db29a82631c6e8353c9d53d8a7da2e0d2bef9623339aed120b83d4fd",
+      "publishedOn": "2026-12-19"
+    },
+    {
+      "apartment": "봉담중흥S-클래스센트럴에듀",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "코콤",
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "d43dea9060f84f82af2bd72f81bce6c7edd85b9d5053a048fd1f359ff484f6ec",
+      "publishedOn": "2026-12-19"
     }
   ]
 }
