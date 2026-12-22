@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "records": [
     {
       "brand": "코콤",
@@ -4869,6 +4869,39 @@
       "sourceType": "아카라라이프 설치 완료 기록",
       "sourceCaseHash": "d43dea9060f84f82af2bd72f81bce6c7edd85b9d5053a048fd1f359ff484f6ec",
       "publishedOn": "2026-12-19"
+    },
+    {
+      "apartment": "안성 당왕지구 삼정 그린코아 더베스트",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": null,
+      "wallpadModel": "코콤",
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "ca0a59e076aa31d51bfc86d4be55072f0b964003ed0046058caa4adf9f412935",
+      "publishedOn": "2026-12-22"
+    },
+    {
+      "apartment": "청솔마을 한라 아파트",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "현대통신",
+      "wallpadModel": "2071",
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "d6b5bb7559c8c9a9b861bd68a765b5357ef731ad9c5d8427d7d230dcd0a3abbd",
+      "publishedOn": "2026-12-21"
+    },
+    {
+      "apartment": "중랑숲리가아파트",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "현대통신",
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "11594fbbb1026bea111b88832d2e97a93b636068761b31ee2605831567b084af",
+      "publishedOn": "2026-12-21"
     }
   ]
 }
