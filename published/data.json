@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "records": [
     {
       "brand": "코콤",
@@ -4885,7 +4885,7 @@
       "apartment": "청솔마을 한라 아파트",
       "doorlock": "아카라 도어락 (모델 미확인)",
       "wallpadBrand": "현대통신",
-      "wallpadModel": "2071",
+      "wallpadModel": "HAS-R2071",
       "assessment": "site_report",
       "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
       "sourceType": "아카라라이프 설치 완료 기록",
