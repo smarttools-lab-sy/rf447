@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "records": [
     {
       "brand": "코콤",
@@ -4313,6 +4313,25 @@
       "originalExplanation": "2026-12-01 남양주 덕소주공2단지 설치기사 사전 확인 결과 연동 가능 의견. 실제 연동 방문 예정.",
       "installerFirstResponse": "가능",
       "installerCheckedOn": "2026-12-01"
+    },
+    {
+      "brand": "삼성SDS",
+      "model": "SHN-8611AW",
+      "status": "installer_possible",
+      "note": "설치기사의 연동 가능 의견이 있습니다. 실제 설치 완료 사례와 접점 구성은 추가 확인이 필요합니다.",
+      "sourceType": "설치기사 확인 (사용자 전달)",
+      "installerFirstResponse": "가능",
+      "installerCheckedOn": "2026-12-24",
+      "assessmentReview": {
+        "reviewedOn": "2026-12-24",
+        "category": "experience_report",
+        "label": "현장 의견상 가능 · 검증 필요",
+        "reason": "설치기사의 아카라 도어락 연동 가능 회신. 실제 설치 완료 현장 및 시공 조건 미확인.",
+        "scope": "모델 단위 참고 정보",
+        "sourceIds": "",
+        "priorStatus": "installer_possible",
+        "priorNote": "2026-12-24 설치기사 연동 가능 회신."
+      }
     }
   ],
   "manufacturerNotes": [
