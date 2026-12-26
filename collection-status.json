@@ -1,9 +1,9 @@
 {
-  "recordedAt": "2026-12-26T10:59:36.367470+00:00",
-  "runId": "51938010416",
+  "recordedAt": "2026-12-26T23:37:57.541812+00:00",
+  "runId": "52026022945",
   "runAttempt": "1",
-  "event": "schedule",
-  "scheduleExpression": "17 22,4,9 * * *",
+  "event": "workflow_dispatch",
+  "scheduleExpression": null,
   "collection": "success",
   "collectionState": "complete",
   "candidateCommit": "success",
