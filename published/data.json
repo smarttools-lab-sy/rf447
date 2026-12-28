@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "records": [
     {
       "brand": "코콤",
@@ -4331,6 +4331,25 @@
         "sourceIds": "",
         "priorStatus": "installer_possible",
         "priorNote": "2026-12-24 설치기사 연동 가능 회신."
+      }
+    },
+    {
+      "brand": "경동나비엔",
+      "model": "SDP310-4HWTO",
+      "status": "installer_possible",
+      "note": "설치기사 확인 결과 아카라 도어락과 RF447 연동 가능 의견이 있습니다. 제공된 제품 후면 사진에서 모델명 및 도어락 연동모듈 표시를 확인했습니다. 실제 설치 완료 사례와 단지별 배선·접점 구성은 추가 확인이 필요합니다.",
+      "sourceType": "사용자 제공 제품 후면 사진 및 설치기사 확인",
+      "installerFirstResponse": "가능",
+      "installerCheckedOn": "2026-12-28",
+      "assessmentReview": {
+        "reviewedOn": "2026-12-28",
+        "category": "experience_report",
+        "label": "설치기사 확인 · 연동 가능",
+        "reason": "설치기사의 아카라 도어락 연동 가능 회신 및 제품 후면 모델 라벨 확인. 실제 설치 완료 현장 및 시공 조건 미확인.",
+        "scope": "모델 단위 참고 정보",
+        "sourceIds": "",
+        "priorStatus": "신규 등록",
+        "priorNote": ""
       }
     }
   ],
