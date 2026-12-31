@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "records": [
     {
       "brand": "코콤",
@@ -4940,6 +4940,28 @@
       "sourceType": "아카라라이프 설치 완료 기록",
       "sourceCaseHash": "11594fbbb1026bea111b88832d2e97a93b636068761b31ee2605831567b084af",
       "publishedOn": "2026-12-21"
+    },
+    {
+      "apartment": "라피아노",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "코콤",
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "a346705d219a45a0ea3ee278f92553cf92372907034e724b90fc848cca5c3658",
+      "publishedOn": "2026-12-28"
+    },
+    {
+      "apartment": "부평두산위브더파크",
+      "doorlock": "아카라 도어락 (모델 미확인)",
+      "wallpadBrand": "현대통신",
+      "wallpadModel": null,
+      "assessment": "site_report",
+      "evidence": "아카라라이프 설치 완료 기록의 월패드 연동 성공 사례.",
+      "sourceType": "아카라라이프 설치 완료 기록",
+      "sourceCaseHash": "105c51ea1cb59958df1f68ff3da01c9626ddea2d0e1fd15ac2304f2290f09103",
+      "publishedOn": "2026-12-26"
     }
   ]
 }
