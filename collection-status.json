@@ -1,9 +1,9 @@
 {
-  "recordedAt": "2026-12-31T12:21:51.802061+00:00",
-  "runId": "52963710579",
+  "recordedAt": "2026-12-31T23:37:51.909235+00:00",
+  "runId": "53056547528",
   "runAttempt": "1",
-  "event": "schedule",
-  "scheduleExpression": "17 22,4,9 * * *",
+  "event": "workflow_dispatch",
+  "scheduleExpression": null,
   "collection": "success",
   "collectionState": "complete",
   "candidateCommit": "success",
@@ -18,6 +18,6 @@
   "missingApartment": 0,
   "reviewRequired": false,
   "candidateBlob": "fe24c5b91d4518e7cc5c24044ca978bb83832cb4",
-  "productionBlobAtCollection": "3c25324ce4ea0433df5fd1b65b28412a4668a1c5",
+  "productionBlobAtCollection": "fe24c5b91d4518e7cc5c24044ca978bb83832cb4",
   "error": false
 }
